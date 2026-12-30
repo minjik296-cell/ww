@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263f32">
+<title>For Juls, 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--hand:"Caveat","Bradley Hand",cursive;--type:"Courier Prime","Courier New",monospace;--ink:#1d2a20;--paper:#ece7d0;--card:#a88b5c}
+*{box-sizing:border-box}
+html{background:#22372a}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--type);background:#22372a repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 7px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #e2c56f;outline-offset:3px}
+.page{max-width:860px;margin:auto;padding:30px 14px 44px}
+header{text-align:center;color:var(--paper);margin-bottom:26px}
+h1{font:700 clamp(3rem,13vw,5rem)/.95 var(--hand);margin:0;rotate:-2deg}
+header p{margin:12px 0 0;font-size:.9rem;color:#c5d0b6}
+.box-wrap{background:var(--card);padding:12px;border:3px solid #806641;border-radius:3px;box-shadow:0 0 0 7px #bea273,0 22px 40px #0008;margin:0 7px}
+.tape-label{width:min(100%,290px);margin:0 auto 14px;padding:5px 10px;background:#d9d3ae;text-align:center;font:700 1.7rem var(--hand);rotate:1.5deg;clip-path:polygon(2% 8%,100% 0,97% 92%,0 100%)}
+.sides{display:grid;gap:14px}
+.side{background:#4d3b25;padding:8px;box-shadow:inset 0 5px 14px #000a}
+.side-heading{margin:2px 4px 8px;color:#e8dcbc;font:700 1.45rem var(--hand)}
+.tape-grid{display:grid;gap:5px}
+.tape{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:5px 8px;text-align:left;border:1px solid #101a13;border-radius:3px;background:var(--shell,#2f4a37);box-shadow:inset 0 1px #ffffff40,0 3px 4px #0007;transition:translate .15s}
+.tape:nth-child(3n+2){--shell:#66804f;rotate:.5deg}.tape:nth-child(3n){--shell:#1d2b22;rotate:-.6deg}
+.tape:hover{translate:5px 0}
+.num{font-size:.75rem;color:#eef0dc;width:20px;flex:none}
+.name{flex:1;padding:3px 10px;background:var(--paper) linear-gradient(transparent 76%,#a4553f 76% 86%,transparent 86%);font:600 1.3rem/1.1 var(--hand)}
+.opened .name{background-color:#bccb9f}
+.player-view{display:none;max-width:520px;margin:auto}
+.player-view.active{display:block}
+.close-btn,.actions button,.spotify-link{min-height:48px;padding:10px 12px;border:2px solid #15221a;border-radius:3px;background:var(--paper);color:var(--ink);box-shadow:0 4px #111c15;font-weight:700;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.actions button:active,.spotify-link:active{translate:0 3px;box-shadow:0 1px #111c15}
+.walkman{margin:18px 0 26px;padding:16px;background:#718a5c;border-radius:14px 14px 28px 14px;border:2px solid #15221a;box-shadow:inset 0 2px #ffffff55,0 10px 22px #0007}
+.window{height:176px;overflow:hidden;background:#111b15;border:8px solid #2b3b2f;border-radius:8px;padding:10px}
+.cassette{height:100%;background:#d5d2b4;border-radius:7px;padding:9px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.cassette h2{width:100%;margin:0;text-align:center;font:700 1.7rem/1 var(--hand);border-bottom:2px solid #a4553f;padding-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel-window{display:flex;gap:46px;padding:5px 16px;background:#26352a;border-radius:30px}
+.reel{width:34px;height:34px;border-radius:50%;border:4px solid var(--paper);background:repeating-conic-gradient(var(--paper) 0 14deg,#26352a 14deg 60deg)}
+.artist{font-size:.75rem;text-align:center}
+.inserting .cassette{animation:load .7s cubic-bezier(.3,.8,.3,1)}
+.inserting .reel{animation:spin 1.4s .6s ease-in-out}
+@keyframes load{from{translate:0 -115%}}
+@keyframes spin{to{rotate:720deg}}
+.jcard{background:var(--paper);padding:0 20px 20px;box-shadow:0 10px 22px #0006;rotate:-.6deg}
+.jcard-head{display:flex;justify-content:space-between;margin:0 -20px;padding:8px 20px;background:#bccb9f;border-bottom:2px dashed #53704a;font-size:.8rem}
+.open-when{margin:14px 0 4px;font:700 1.8rem/1.2 var(--hand)}
+.note{min-height:160px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 1.4rem/32px var(--hand);background:repeating-linear-gradient(transparent 0 31px,#53704a55 31px 32px)}
+.spotify-area{margin-top:22px}
+.spotify-area iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.actions .wide{grid-column:1/-1}
+.actions button:disabled{opacity:.4;cursor:default}
+.progress{margin-top:18px;text-align:center;color:#c5d0b6;font-size:.8rem}
+@media(min-width:640px){.sides{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <h1>For Juls</h1>
+  <p>Twenty songs for 2027. Pick a tape.</p>
+</header>
+<section class="box-wrap" id="shoebox" aria-label="Box of mixtapes">
+  <div class="tape-label">Juls’ mixtapes</div>
+  <div class="sides">
+    <section class="side"><h2 class="side-heading">Side A</h2><div class="tape-grid" id="sideA"></div></section>
+    <section class="side"><h2 class="side-heading">Side B</h2><div class="tape-grid" id="sideB"></div></section>
+  </div>
+</section>
+<section class="player-view" id="player">
+  <button class="close-btn" id="backTop">Back to the box</button>
+  <div class="walkman" id="walkman">
+    <div class="window"><div class="cassette">
+      <h2 id="trackTitle"></h2>
+      <div class="reel-window" aria-hidden="true"><div class="reel"></div><div class="reel"></div></div>
+      <div class="artist" id="trackArtist"></div>
+    </div></div>
+  </div>
+  <div class="jcard">
+    <div class="jcard-head"><span id="jcardSide"></span><span id="jcardNum"></span></div>
+    <div class="open-when" id="openWhen"></div>
+    <div class="note" id="trackNote"></div>
+  </div>
+  <div class="spotify-area" id="spotifyArea"></div>
+  <div class="actions">
+    <button id="prevBtn">Previous</button>
+    <button id="nextBtn">Next</button>
+    <a class="spotify-link wide" id="spotifyBackup" target="_blank" rel="noopener">Open in Spotify</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</section>
+</main>
+<script>
+/*
+  EDIT YOUR MIXTAPES HERE.
+  Add each song's Spotify track URL to `spotify` to show its individual embed.
+  Leave `note` and `openWhen` blank until you're ready to write them.
+*/
+const tapes = [
+ {title:"Nothing",artist:"Bruno Major",openWhen:"",note:"",spotify:"https://open.spotify.com/track/1lORkxEMmsCZqhoxcmk3A3?si=55fb65115c7a4bd0"},
+ {title:"Soft Spot",artist:"keshi",openWhen:"",note:"",spotify:"https://open.spotify.com/track/7FB6Nx7TK8y1Ke8dY6ROpQ?si=67a1123e122e48b7"},
+ {title:"Understand",artist:"keshi",openWhen:"",note:"",spotify:""},
+ {title:"I Choose You",artist:"keshi",openWhen:"",note:"",spotify:""},
+ {title:"Rorschach Blots",artist:"The Ridleys",openWhen:"",note:"",spotify:""},
+ {title:"Be With You",artist:"The Ridleys",openWhen:"",note:"",spotify:""},
+ {title:"Aphrodite",artist:"The Ridleys",openWhen:"",note:"",spotify:""},
+ {title:"Troubadour",artist:"The Ridleys",openWhen:"",note:"",spotify:""},
+ {title:"Love Is",artist:"The Ridleys",openWhen:"",note:"",spotify:""},
+ {title:"Dear",artist:"Ben&Ben",openWhen:"",note:"",spotify:""},
+ {title:"Tanging Hiling",artist:"Noah Alejandre",openWhen:"",note:"",spotify:""},
+ {title:"This Is How You Fall in Love",artist:"Jeremy Zucker, Chelsea Cutler",openWhen:"",note:"",spotify:""},
+ {title:"Only",artist:"LeeHi",openWhen:"",note:"",spotify:""},
+ {title:"Puso",artist:"Rob Deniel",openWhen:"",note:"",spotify:""},
+ {title:"Minamahal",artist:"Earl Agustin, Dana Paulene",openWhen:"",note:"",spotify:""},
+ {title:"You and Me",artist:"Lifehouse",openWhen:"",note:"",spotify:""},
+ {title:"Oh, Irog",artist:"12th Street",openWhen:"",note:"",spotify:""},
+ {title:"She's Got a Way",artist:"Billy Joel",openWhen:"",note:"",spotify:""},
+ {title:"Tenerife Sea",artist:"Ed Sheeran",openWhen:"",note:"",spotify:""},
+ {title:"Kasama Kang Tumanda",artist:"Daniel Padilla",openWhen:"",note:"",spotify:""}
+];
+const playlistUrl="https://open.spotify.com/playlist/2uvMSxnbwhtu2q1luB4n9C?si=fbfc01236a9a400b";
+const openedKey="juls-mixtapes-opened-2027";
+let opened=new Set();try{opened=new Set(JSON.parse(localStorage.getItem(openedKey)||"[]"))}catch(e){}
+let current=-1;
+const $=id=>document.getElementById(id);
+function renderBox(){
+ ["sideA","sideB"].forEach((id,side)=>{
+  const start=side*10;
+  $(id).innerHTML=tapes.slice(start,start+10).map((t,j)=>{
+   const i=start+j,done=opened.has(i);
+   return `<button class="tape ${done?"opened":""}" data-index="${i}" aria-label="Open tape ${i+1}: ${escapeHtml(t.title)}${done?", already opened":""}"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="name">${escapeHtml(t.title)}</span></button>`;
+  }).join("");
+ });
+ document.querySelectorAll(".tape").forEach(b=>b.addEventListener("click",()=>openTape(Number(b.dataset.index))));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function spotifyTrackId(url){
+ const m=String(url||"").match(/open\.spotify\.com\/(?:embed\/)?track\/([A-Za-z0-9]+)/);
+ return m?m[1]:"";
+}
+function openTape(index){
+ current=(index+tapes.length)%tapes.length;
+ const t=tapes[current];
+ opened.add(current);try{localStorage.setItem(openedKey,JSON.stringify([...opened]))}catch(e){}
+ renderBox();
+ $("trackTitle").textContent=t.title;$("trackArtist").textContent=t.artist;
+ $("openWhen").textContent="Open when "+(t.openWhen||"__________");
+ $("trackNote").textContent=t.note;
+ $("jcardSide").textContent=current<10?"Side A":"Side B";
+ $("jcardNum").textContent=`Tape ${current+1} of 20`;
+ $("progress").textContent=`${opened.size} of 20 tapes opened`;
+ const id=spotifyTrackId(t.spotify);
+ const f=document.createElement("iframe");f.title="Spotify player";f.allow="autoplay; encrypted-media";
+ f.src="https://open.spotify.com/embed/"+(id?"track/"+id:"playlist/2uvMSxnbwhtu2q1luB4n9C");
+ $("spotifyArea").replaceChildren(f);
+ $("spotifyBackup").href=id?t.spotify:playlistUrl;
+ $("spotifyBackup").textContent=id?"Open this song in Spotify":"Open the playlist in Spotify";
+ $("prevBtn").disabled=current===0;$("nextBtn").disabled=current===tapes.length-1;
+ $("shoebox").style.display="none";
+ $("player").classList.add("active");
+ window.scrollTo(0,0);
+ const w=$("walkman");w.classList.remove("inserting");void w.offsetWidth;w.classList.add("inserting");
+}
+function backToBox(){
+ $("player").classList.remove("active");$("shoebox").style.display="block";
+ current=-1;window.scrollTo({top:$("shoebox").offsetTop-12,behavior:"smooth"});
+}
+$("backTop").addEventListener("click",backToBox);
+$("prevBtn").addEventListener("click",()=>{if(current>0)openTape(current-1)});
+$("nextBtn").addEventListener("click",()=>{if(current<tapes.length-1)openTape(current+1)});
+renderBox();
+</script>
+</body>
+</html>
